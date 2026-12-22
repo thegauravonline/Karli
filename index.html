@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The 32-word crossword</title>
+<meta name="claude:search" content="A personal crossword told like an illustrated memoir. It opens on a desert from the cube personality test, with a glass cube, a ladder leaning on it, a horse, monarch butterflies and a storm on the horizon, then three taped-in photo snapshots that hint at clues. Below is a playable 21 by 21 grid with 32 inside-joke clues: type letters, check, clear, or reveal with a password, and solving it clears the storm.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Gabarito:wght@400;500;600;800&family=Gloock&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fff,#15110e);--ink:light-dark(#22160f,#f6ece2);--soft:light-dark(#6b5848,#c2ae9c);--line:light-dark(#eadccb,#3a2e25);
+--sky1:light-dark(#164a72,#0b1430);--sky2:light-dark(#3a86b0,#1d2c55);--sky3:light-dark(#f6bd84,#6a4330);
+--sun:light-dark(#fff0c4,#f4ecd8);--star:light-dark(transparent,#fff6dc);
+--far:light-dark(#f2cf9f,#43363a);--mid:light-dark(#e8ab68,#5e4234);--near:light-dark(#d98d4c,#4a3024);--edge:light-dark(#ffe6c2,#8a6a58);
+--storm:light-dark(#4b4a6a,#1c1d33);--storm2:light-dark(#625f82,#2b2b49);--rain:light-dark(#c9d4e6,#7d86a8);
+--horse:light-dark(#4a2914,#1e110a);--wood:light-dark(#87562a,#7a5130);
+--blue:light-dark(#1b5f8c,#0f2c45);--block:light-dark(#0e2234,#081522);--cell:light-dark(#fff,#f3ebe3);
+--hl:#ffe0b0;--on:#f7a55c;--mon:#f2711c;--mink:light-dark(#b0440a,#ff9a52);--rev:#1b5f8c;--bad:#c4122f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.5 Gabarito,"Trebuchet MS",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Gloock,Georgia,serif;font-weight:400;line-height:1.05;margin:0}
+h2{font-size:clamp(32px,4vw,46px)}
+button{font-family:inherit;font-weight:600;font-size:16px;line-height:1.1;color:inherit;border:0;background:none;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--mon);outline-offset:2px}
+.band{padding:clamp(32px,5vw,64px) max(5vw,16px)}
+.in{max-width:1240px;margin:auto}
+.hand{font-family:Caveat,"Segoe Print","Comic Sans MS",cursive}
+.cta{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border-radius:23px;background:var(--mon);color:#1f120a;font-weight:700;text-decoration:none}
+.cta:hover{background:#ff8a3d}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* the desert */
+.hero{position:relative;background:var(--sky1);color:#fff;overflow:hidden}
+.copy{position:relative;z-index:1;padding:clamp(28px,5vw,56px) max(5vw,16px) 6px;max-width:640px}
+.copy h1{font-size:clamp(38px,5vw,52px)}
+.copy p{margin:14px 0 20px;max-width:32em;text-shadow:0 1px 10px rgba(8,24,40,.45)}
+#scene{display:block;width:100%;height:clamp(320px,42vw,460px)}
+@media(min-width:1200px){.hero{height:clamp(620px,52vw,760px)}#scene{position:absolute;inset:0;height:100%}.copy{width:calc(460px + max(5vw,16px))}}
+svg .far{fill:var(--far)}svg .mid{fill:var(--mid)}svg .near{fill:var(--near)}
+.edge{fill:none;stroke:var(--edge);stroke-width:3;opacity:.75}
+.rip{fill:none;stroke:var(--edge);stroke-width:2;opacity:.45;stroke-linecap:round}
+.sun{fill:var(--sun)}.star{fill:var(--star)}
+.cloud1{fill:var(--storm)}.cloud2{fill:var(--storm2)}
+.rain{stroke:var(--rain);stroke-width:2;opacity:.55;fill:none}
+.bolt{fill:#fff4b0;opacity:0;animation:flash 7s infinite}
+@keyframes flash{0%,88%,100%{opacity:0}89%,92%{opacity:1}90.5%{opacity:.15}}
+.storm{transition:opacity 3s ease,transform 3s ease}
+.won .storm{opacity:0;transform:translateX(160px)}
+.shade{fill:rgba(70,35,10,.28)}
+.glass{stroke:rgba(255,255,255,.92);stroke-width:2.5;stroke-linejoin:round}
+.gl{fill:rgba(255,255,255,.42)}.gr{fill:rgba(255,255,255,.16)}.gt{fill:rgba(255,255,255,.6)}.shine{fill:rgba(255,255,255,.35)}
+.back{stroke:rgba(255,255,255,.5);stroke-width:2;fill:none;stroke-dasharray:6 6}
+.wood{stroke:var(--wood);stroke-linecap:round;fill:none}
+.horse{fill:var(--horse);stroke:var(--edge);stroke-width:1.5;stroke-opacity:.6;stroke-linejoin:round}
+.mane{fill:#24130a}
+.wing{fill:var(--mon);stroke:#1a0f08;stroke-width:1.8;stroke-linejoin:round}
+.vein{fill:none;stroke:#1a0f08;stroke-width:1}
+.flap{transform-box:fill-box;transform-origin:center;animation:flap .3s ease-in-out infinite alternate}
+.slow{animation-duration:.9s}
+@keyframes flap{to{transform:scaleX(.28)}}
+.drift{animation:drift 8s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate(var(--dx),var(--dy))}}
+.lab{font:700 30px Caveat,"Segoe Print",cursive;fill:var(--ink)}
+.lab.sky{fill:#fff}
+.tag{cursor:pointer}.tag .k{text-decoration:underline}.tag:hover .k{fill:var(--mon)}
+
+/* snapshots */
+.snaps{background:var(--near);color:var(--ink)}
+.snaps .head{display:flex;flex-wrap:wrap;gap:6px 20px;align-items:baseline;max-width:1040px;margin:0 auto}
+.snaps .head p{margin:0;font-size:18px}
+.row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,3vw,44px);max-width:1040px;margin:36px auto 8px}
+.snap{display:block;width:100%;position:relative;background:#fffdf8;color:#2a1c12;padding:12px 12px 8px;border-radius:3px;text-align:left;font-weight:400;box-shadow:0 12px 26px rgba(60,30,10,.25),0 1px 2px rgba(0,0,0,.15);transform:rotate(var(--t));transition:transform .25s ease}
+.snap:hover{transform:rotate(0) translateY(-4px)}
+.snap::before{content:"";position:absolute;top:-13px;left:50%;width:100px;height:28px;margin-left:-50px;background:rgba(255,238,196,.78);transform:rotate(-3deg);box-shadow:0 1px 2px rgba(0,0,0,.12)}
+.snap img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;background:#e9dfd2}
+.cap{display:block;font-size:25px;line-height:1.1;padding:12px 4px 4px;min-height:66px}
+.cap b{color:#b0440a;margin-right:6px}
+@media(max-width:760px){.row{grid-template-columns:minmax(0,1fr);max-width:330px;gap:40px}}
+
+/* the puzzle */
+.play{background:var(--blue);color:#fff}
+.ph{order:-2;display:flex;flex-wrap:wrap;gap:4px 18px;align-items:baseline}
+.ph p{margin:0;font-weight:500}
+.stage{display:flex;flex-direction:column;gap:12px;max-width:min(760px,calc(100vh - 210px));min-width:min(100%,480px);margin:auto}
+#view{overflow:auto;aspect-ratio:1;background:var(--block);border:4px solid var(--block);border-radius:6px;overscroll-behavior:contain;scrollbar-width:none;box-shadow:0 18px 40px rgba(0,10,20,.35)}
+#view::-webkit-scrollbar{display:none}
+#grid{--z:100%;width:var(--z);display:grid;grid-template-columns:repeat(21,minmax(0,1fr));user-select:none;-webkit-user-select:none;container-type:inline-size;outline:0}
+#grid i{aspect-ratio:1}
+#grid b{aspect-ratio:1;background:var(--cell);color:#1a120c;box-shadow:inset 0 0 0 .5px #1a120c;position:relative;display:grid;place-items:center;font-weight:600;font-size:3.1cqw;line-height:1;padding-top:.7cqw;cursor:pointer}
+#grid b.w{background:var(--hl)}#grid b.on{background:var(--on);box-shadow:inset 0 0 0 2px #1a120c}
+#grid b.bad{color:var(--bad);text-decoration:line-through}#grid b.rev{color:var(--rev)}
+#grid small{position:absolute;top:.25cqw;left:.35cqw;font-size:1.5cqw;font-weight:500;line-height:1;color:#1a120c}
+.done #grid b{animation:pop .5s both;animation-delay:calc(var(--k)*6ms)}
+@keyframes pop{50%{background:var(--on);transform:scale(1.12)}}
+#dock{order:-1;transition:transform .25s ease}
+#bar{display:flex;align-items:stretch;background:var(--block);color:#fff;border-radius:6px;min-height:56px}
+#bar button{width:48px;font-size:24px;flex:none}
+#bar #clue{flex:1 1 0;width:auto;text-align:left;font-weight:500;line-height:1.25;padding:8px 4px;font-size:17px}
+#clue strong{color:var(--on);font-weight:800;margin-right:6px}
+#clue em{font-style:normal;opacity:.7}
+#keys{display:none}
+.acts{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.acts button,#zoom{min-height:44px;padding:0 16px;border-radius:22px;background:var(--block);color:#fff}
+.acts #check{background:var(--mon);color:#1f120a}
+#zoom{display:none}
+@media (pointer:coarse),(max-width:600px){
+ .stage{max-width:760px}
+ #dock{position:fixed;inset:auto 0 0;z-index:5;background:var(--block);padding:0 4px 6px}
+ .away #dock{transform:translateY(105%)}
+ #bar{border-radius:0;max-width:700px;margin:auto}
+ #keys{display:grid;gap:5px;max-width:700px;margin:auto}
+ #keys div{display:flex;gap:4px;justify-content:center}
+ #keys button{flex:1 1 0;max-width:68px;height:48px;border-radius:6px;background:#2c4256;color:#fff;font-size:20px;font-weight:500;padding:0}
+ #keys button:active{background:var(--mon)}
+ #keys .wide{flex-grow:1.5}
+ #zoom{display:block}
+ .end::after{content:"";display:block;height:236px;background:var(--near)}
+}
+@media (max-width:600px){.play{padding:24px 8px 18px}.ph,.acts{padding-inline:8px}.ph{align-items:center}.ph h2{width:100%}.ph p{flex:1;line-height:1.2}.acts{gap:6px}.acts button{padding:0 11px;font-size:15px}}
+
+/* clues */
+.clues .in{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px clamp(20px,4vw,56px)}
+.clues h2{font-size:34px;margin-bottom:8px}
+ol{list-style:none;margin:0;padding:0}
+li button{display:grid;grid-template-columns:44px minmax(0,1fr);align-items:baseline;width:100%;text-align:left;font-weight:400;font-size:17px;line-height:1.35;padding:10px 6px;min-height:44px;border-bottom:1px solid var(--line)}
+li strong{font:700 26px/1 Caveat,"Segoe Print",cursive;color:var(--mink)}
+li em{font-style:normal;color:var(--soft);font-size:15px;white-space:nowrap}
+li.on button{background:var(--hl);color:#1a120c}li.on strong{color:#b0440a}li.on em{color:#6b5848}
+li.full:not(.on) button{color:var(--soft)}li.full span::after{content:" ✓";color:var(--mink);font-weight:700}
+.note{grid-column:1/-1;margin:0;color:var(--soft);font-size:15px}
+@media(max-width:600px){.clues .in{grid-template-columns:minmax(0,1fr)}}
+
+/* epilogue */
+.end{background:var(--sky1);color:#fff;text-align:center}
+.end .in{padding:clamp(40px,5vw,64px) max(5vw,16px) 0}
+#end{font-size:32px;line-height:1.15;margin:12px auto 22px;max-width:20em}
+.strip{display:block;width:100%;height:clamp(110px,14vw,170px);margin-top:28px}
+#pw{border:0;border-radius:14px;padding:24px;width:min(92vw,380px);background:var(--bg);color:var(--ink);box-shadow:0 24px 60px rgba(0,0,0,.35)}
+#pw::backdrop{background:rgba(8,20,32,.6)}
+#pw h3{font:400 28px/1.1 Gloock,Georgia,serif;margin:0 0 6px}
+#pw p{margin:0 0 14px;color:var(--soft)}
+#pwin{width:100%;font:inherit;font-size:16px;min-height:46px;padding:0 14px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+#pwin:focus{border-color:var(--mon);outline:0}
+#pwmsg{min-height:1.5em;margin:8px 0 10px;color:var(--bad);font-weight:600}
+#pw .btns{display:flex;gap:8px;justify-content:flex-end}
+#pw .btns button{min-height:44px;padding:0 18px;border-radius:22px;background:var(--line);color:var(--ink)}
+#pw .btns #pwok{background:var(--mon);color:#1f120a}
+.burst{position:fixed;inset:0;pointer-events:none;z-index:9;overflow:hidden}
+.burst svg{position:absolute;bottom:-60px;width:52px;height:42px;overflow:visible;animation:rise 5.5s ease-in var(--d) both}
+@keyframes rise{from{transform:translate(0,0) scale(var(--s)) rotate(-12deg)}to{transform:translate(var(--x),-118vh) scale(var(--s)) rotate(14deg)}}
+</style></head><body>
+<main>
+<header class="hero" id="top">
+<div class="copy">
+<h1>Picture a desert.</h1>
+<p>That’s how the cube test starts. Out on the sand there’s a cube, a ladder leaning on it, a horse somewhere close and a storm on the horizon, and every one of them means something. This is our desert, told in thirty-two words.</p>
+<a class="cta" href="#play">Start the crossword</a>
+</div>
+<svg id="scene" viewBox="0 0 2200 640" preserveAspectRatio="xMidYMax slice" role="group" aria-label="A desert at dusk: a glass cube with a ladder leaning on it, a horse beside it, monarch butterflies, and a storm on the horizon">
+<defs>
+ <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--sky1)"/><stop offset=".55" style="stop-color:var(--sky2)"/><stop offset=".7" style="stop-color:var(--sky3)"/></linearGradient>
+ <radialGradient id="gloom"><stop offset="0" style="stop-color:var(--storm);stop-opacity:.7"/><stop offset="1" style="stop-color:var(--storm);stop-opacity:0"/></radialGradient>
+ <g id="wing">
+  <path class="wing" d="M1-1C4-12 15-17 20-12 22-6 14-1 1 1Z"/>
+  <path class="wing" d="M1 1C9 0 16 6 13 13 9 17 3 10 1 3Z"/>
+  <path class="vein" d="M2-1 15-11M2 0 17-6M2 2 11 10M2 3 6 12"/>
+  <circle cx="18" cy="-11" r="1" fill="#fff"/><circle cx="19.5" cy="-7" r="1" fill="#fff"/><circle cx="11" cy="13" r="1" fill="#fff"/>
+ </g>
+ <g id="bf"><use href="#wing"/><use href="#wing" transform="scale(-1,1)"/><ellipse rx="1.8" ry="9" fill="#1a0f08"/><path d="M0-8-4-15M0-8 4-15" stroke="#1a0f08" stroke-width="1.2" fill="none" stroke-linecap="round"/></g>
+ <g id="horse">
+  <path class="horse" d="M48 60C34 64 28 84 26 112 24 120 30 122 34 114 38 98 42 82 50 70Z"/>
+  <path class="horse" d="M50 56C72 48 108 50 128 50 138 40 150 22 160 12L163 2 168 11C176 18 186 30 192 40 195 45 192 51 185 50 177 49 170 44 163 44 157 54 152 64 150 76 150 86 148 94 144 100L147 124 149 144 152 148 141 148 140 126 136 104 132 106 131 126 132 144 134 148 124 148 123 128 121 106C104 110 84 110 72 106L70 124 72 144 74 148 64 148 62 128 58 108 54 106 52 124 50 144 52 148 42 148 42 126 42 100C38 88 40 68 50 56Z"/>
+  <path class="mane" d="M128 50C138 38 148 22 158 12L162 16C154 30 144 46 134 56Z"/>
+  <circle cx="176" cy="25" r="2" fill="#f3e2cc"/>
+ </g>
+ <g id="cubeBack"><path class="back" d="M0-290V-140M-120-70 0-140 120-70"/></g>
+ <g id="cubeFront">
+  <path class="gl glass" d="M0 0-120-70V-220L0-150Z"/>
+  <path class="shine" d="M-98-70-80-60V-150L-98-160Z"/>
+  <path class="gr glass" d="M0 0 120-70V-220L0-150Z"/>
+  <path class="gt glass" d="M0-150-120-220 0-290 120-220Z"/>
+  <path class="wood" stroke-width="7" d="M36.6-191.3 110 35M71.8-213 156 23"/>
+  <path class="wood" stroke-width="5" d="M48.8-153.5 85.8-173.6M57-128.4 95.2-147.4M65.1-103.3 104.5-121.2M73.3-78.1 113.9-95M81.4-53 123.2-68.8M89.6-27.8 132.6-42.5M97.8-2.7 142-16.3"/>
+ </g>
+</defs>
+<rect width="2200" height="640" fill="url(#sky)"/>
+<g class="stars"><circle class="star" cx="620" cy="60" r="2"/><circle class="star" cx="780" cy="140" r="1.6"/><circle class="star" cx="1000" cy="80" r="2.2"/><circle class="star" cx="1180" cy="150" r="1.6"/><circle class="star" cx="1520" cy="60" r="2"/><circle class="star" cx="1720" cy="120" r="1.8"/><circle class="star" cx="560" cy="200" r="1.6"/><circle class="star" cx="900" cy="40" r="1.8"/><circle class="star" cx="1300" cy="44" r="2"/><circle class="star" cx="1880" cy="90" r="2"/><circle class="star" cx="420" cy="110" r="1.8"/></g>
+<g class="sunset"><circle class="sun" cx="680" cy="388" r="120" opacity=".22"/><circle class="sun" cx="680" cy="388" r="64"/></g>
+<g class="storm">
+ <ellipse cx="1440" cy="250" rx="560" ry="220" fill="url(#gloom)"/>
+ <path class="rain" d="M1296 262l-34 136M1316 262l-34 136M1336 262l-34 136M1356 262l-34 136M1376 262l-34 136M1396 262l-34 136M1416 262l-34 136M1436 262l-34 136M1456 262l-34 136M1476 262l-34 136M1496 262l-34 136M1516 262l-34 136M1536 262l-34 136"/>
+ <path class="bolt" d="M1430 258 1402 322 1424 322 1392 398 1450 306 1426 306 1448 258Z"/>
+ <circle class="cloud1" cx="1330" cy="232" r="48"/><circle class="cloud1" cx="1390" cy="205" r="62"/><circle class="cloud1" cx="1462" cy="198" r="68"/><circle class="cloud1" cx="1530" cy="228" r="48"/><circle class="cloud1" cx="1430" cy="240" r="56"/><rect class="cloud1" x="1290" y="222" width="270" height="44" rx="22"/>
+ <circle class="cloud2" cx="1382" cy="194" r="46"/><circle class="cloud2" cx="1452" cy="184" r="50"/>
+ <g class="tag" data-k="21A" tabindex="0" role="button" aria-label="The storm: go to 21 Across"><text class="lab sky" x="1370" y="80" text-anchor="middle">the storm<tspan class="k" x="1370" dy="32">21 Across</tspan></text></g>
+</g>
+<path class="far" d="M0 400C200 360 380 372 560 392S900 352 1100 372 1450 352 1650 366 2000 356 2200 362V640H0Z"/>
+<path class="mid" d="M0 468C220 430 420 446 620 468S980 432 1200 446 1600 430 1800 440 2100 434 2200 438V640H0Z"/>
+<path class="edge" d="M0 468C220 430 420 446 620 468S980 432 1200 446 1600 430 1800 440 2100 434 2200 438"/>
+<path class="near" d="M0 540C260 506 520 520 760 538S1240 516 1500 528 1880 520 2200 528V640H0Z"/>
+<path class="edge" d="M0 540C260 506 520 520 760 538S1240 516 1500 528 1880 520 2200 528"/>
+<path class="rip" d="M640 596C760 584 880 588 980 600M1260 604C1380 590 1500 594 1620 608M820 624C900 616 1000 618 1080 628M1500 580C1600 570 1700 574 1780 584"/>
+<path class="shade" d="M1120 565 1240 495 1390 522 1270 594Z"/>
+<ellipse class="shade" cx="880" cy="560" rx="100" ry="9"/>
+<use href="#cubeBack" transform="translate(1120 565)"/>
+<g transform="translate(1120 422) scale(1.7)"><use class="flap slow" href="#bf"/></g>
+<use href="#cubeFront" transform="translate(1120 565)"/>
+<g transform="translate(790 420) scale(.95)"><use href="#horse"/></g>
+<g transform="translate(1030 160) scale(1.25)"><g class="drift" style="--dx:36px;--dy:-16px"><use class="flap" href="#bf"/></g></g>
+<g transform="translate(1610 470)"><g class="drift" style="--dx:-30px;--dy:-22px;animation-duration:6s"><use class="flap" href="#bf"/></g></g>
+<g transform="translate(1680 270) scale(.85)"><g class="drift" style="--dx:-24px;--dy:18px;animation-duration:9s"><use class="flap" href="#bf"/></g></g>
+<text class="lab sky" x="1120" y="252" text-anchor="middle">the cube is you</text>
+<g class="tag" data-k="12D" tabindex="0" role="button" aria-label="The ladder: go to 12 Down"><text class="lab" x="1290" y="428">the ladder<tspan class="k" x="1290" dy="32">12 Down</tspan></text></g>
+<g class="tag" data-k="28A" tabindex="0" role="button" aria-label="The horse: go to 28 Across"><text class="lab" x="880" y="370" text-anchor="middle">the horse<tspan class="k" x="880" dy="32">28 Across</tspan></text></g>
+<text class="lab" x="760" y="618">the desert is your mind</text>
+</svg>
+</header>
+
+<section class="snaps band" aria-labelledby="snaph">
+<div class="head"><h2 id="snaph">Three snapshots</h2><p>Each one is a hint. Tap a photo to jump to its clue.</p></div>
+<div class="row">
+<button class="snap" data-k="28A" style="--t:-2.5deg"><img src="img/cars.jpg" alt="Two cars parked side by side under a tall pine, two white egrets flying overhead" style="object-position:50% 45%"><span class="cap hand"><b>28 Across</b> The duo we are</span></button>
+<button class="snap" data-k="16D" style="--t:1.8deg"><img src="img/lanterns.jpg" alt="Smiling in a denim jacket beside glowing butterfly and flower lanterns at night" style="object-position:50% 62%"><span class="cap hand"><b>16 Down</b> The cuter you</span></button>
+<button class="snap" data-k="15A" style="--t:-1.2deg"><img src="img/painting.jpg" alt="Painting of a dancer whose shawl spreads like orange monarch butterfly wings" style="object-position:50% 30%"><span class="cap hand"><b>15 Across</b> Your favorite animal</span></button>
+</div>
+</section>
+
+<section class="play band" id="play">
+<div class="stage" id="stage">
+<div class="ph"><h2>Thirty-two words</h2><p id="count" role="status">21 by 21, 32 answers</p><button id="zoom">Zoom in</button></div>
+<div id="view"><div id="grid" tabindex="0" role="application" aria-label="Crossword grid. Arrow keys move, space switches between across and down, Enter goes to the next clue."></div></div>
+<div id="dock">
+<div id="bar"><button id="prev" aria-label="Previous clue">‹</button><button id="clue" aria-live="polite" title="Switch between across and down"></button><button id="next" aria-label="Next clue">›</button></div>
+<div id="keys"></div>
+</div>
+<div class="acts"><button id="check">Check</button><button id="word">Reveal word</button><button id="all">Reveal all</button><button id="clear">Clear</button></div>
+</div>
+</section>
+
+<section class="clues band" id="cl"><div class="in">
+<div><h2>Across</h2><ol id="l0"></ol></div>
+<div><h2>Down</h2><ol id="l1"></ol></div>
+<p class="note">The number in brackets after each clue is the answer’s length, split where it’s more than one word; leave out the spaces. One answer uses a digit. Your progress is saved in this browser.</p>
+</div></section>
+</main>
+
+<footer class="end">
+<div class="in">
+<h2>Epilogue</h2>
+<p id="end" class="hand">When every square is right, the storm over the desert clears.</p>
+<a class="cta" href="#top">Back to the desert</a>
+</div>
+<svg class="strip" viewBox="0 0 1200 160" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<path class="mid" d="M0 70C200 40 400 60 600 76S1000 50 1200 62V160H0Z"/>
+<path class="near" d="M0 110C250 88 500 100 700 112S1050 96 1200 104V160H0Z"/>
+<g transform="translate(430 70) scale(.45)"><use href="#horse"/></g>
+<g transform="translate(640 128) scale(.32)"><use href="#cubeBack"/><use href="#cubeFront"/></g>
+<g transform="translate(560 40) scale(1.2)"><use class="flap" href="#bf"/></g>
+</svg>
+</footer>
+
+<dialog id="pw" aria-labelledby="pwt">
+<form id="pwf">
+<h3 id="pwt">Reveal this word?</h3>
+<p>Enter the password to reveal.</p>
+<input id="pwin" type="password" autocomplete="off" aria-label="Password">
+<div id="pwmsg" role="alert"></div>
+<div class="btns"><button type="button" id="pwno">Cancel</button><button id="pwok">Reveal</button></div>
+</form>
+</dialog>
+
+<script>
+{
+const N=21, W=[
+{"a":"STANFORD","r":0,"c":13,"d":0,"n":2,"q":"You are a ‘NERD’ because…"},
+{"a":"MANIFESTATION","r":2,"c":6,"d":0,"n":10,"q":"The trick I pull off my sleeve to get you."},
+{"a":"FIEND","r":3,"c":0,"d":0,"n":11,"q":"Word of the year"},
+{"a":"DOLLYPARTON","r":5,"c":1,"d":0,"n":14,"q":"She messed my playlist","e":"5,6"},
+{"a":"MONARCH","r":5,"c":13,"d":0,"n":15,"q":"Your favorite animal"},
+{"a":"HARDQUESTIONS","r":8,"c":1,"d":0,"n":17,"q":"Batrachology","e":"4,9"},
+{"a":"HAIR","r":10,"c":0,"d":0,"n":19,"q":"The Great Heist at your place"},
+{"a":"NCSUATRALEIGH","r":11,"c":4,"d":0,"n":21,"q":"Truth hurts","e":"4,2,7"},
+{"a":"AGU","r":11,"c":18,"d":0,"n":23,"q":"Our collaboration goes to"},
+{"a":"FACETIOUS","r":14,"c":10,"d":0,"n":26,"q":"Being a little ‘WHAAAAT’"},
+{"a":"FLIRTGPT","r":16,"c":11,"d":0,"n":27,"q":"Gets you blushing"},
+{"a":"GOLDENPAIR","r":17,"c":0,"d":0,"n":28,"q":"The duo we are","e":"6,4"},
+{"a":"CALCULATION","r":18,"c":10,"d":0,"n":29,"q":"Internal maths"},
+{"a":"CSLEWIS","r":19,"c":3,"d":0,"n":30,"q":"B>C; A>B; A :3 B","e":"1,1,5"},
+{"a":"HIDEOUS","r":20,"c":10,"d":0,"n":31,"q":"My invention"},
+{"a":"TELEPORTATION","r":0,"c":2,"d":1,"n":1,"q":"Your mode of transportation"},
+{"a":"TEA","r":0,"c":14,"d":1,"n":3,"q":"This gets milder and milder"},
+{"a":"FROG","r":0,"c":17,"d":1,"n":4,"q":"I am one ……………"},
+{"a":"R2","r":0,"c":19,"d":1,"n":5,"q":"I keep pressing when around you.","e":"1,1"},
+{"a":"INFJ","r":1,"c":0,"d":1,"n":6,"q":"9$"},
+{"a":"ADDELE","r":1,"c":4,"d":1,"n":7,"q":"There is a hidden singer in you."},
+{"a":"EIGHTOUTOFTEN","r":1,"c":9,"d":1,"n":8,"q":"My ‘rainy’ looks like (spell it out)","e":"5,3,2,3"},
+{"a":"LEANNEMORGAN","r":1,"c":11,"d":1,"n":9,"q":"Hilarious Charlotte","e":"6,6"},
+{"a":"LADDER","r":4,"c":7,"d":1,"n":12,"q":"Only way to get into you."},
+{"a":"RAINY","r":4,"c":16,"d":1,"n":13,"q":"You feeling good to have this back"},
+{"a":"MASSAGES","r":5,"c":13,"d":1,"n":15,"q":"Your favorite but not mine"},
+{"a":"KARKAR","r":7,"c":18,"d":1,"n":16,"q":"The cuter you","e":"3,3"},
+{"a":"BLUEBUTTON","r":9,"c":20,"d":1,"n":18,"q":"You need this when walking with me.","e":"4,6"},
+{"a":"SHADOWGRASS","r":10,"c":16,"d":1,"n":20,"q":"The one NC family we met together.","e":"6,5"},
+{"a":"SEXTEMPLE","r":11,"c":6,"d":1,"n":22,"q":"Building with a flag on top","e":"3,6"},
+{"a":"OXYTOCIN","r":13,"c":1,"d":1,"n":24,"q":"Drug we’re addicted to."},
+{"a":"MOORE","r":13,"c":4,"d":1,"n":25,"q":"Your square in Raleigh"}
+];
+const $=i=>document.getElementById(i), KEY='cw32-v1', root=document.documentElement;
+const sol=Array(N*N).fill(''), num=Array(N*N).fill(0), of=[Array(N*N).fill(-1),Array(N*N).fill(-1)];
+W.forEach((w,k)=>{w.cells=[...w.a].map((ch,j)=>{const i=(w.r+w.d*j)*N+w.c+(1-w.d)*j;sol[i]=ch;of[w.d][i]=k;return i});num[w.cells[0]]=w.n;w.e='('+(w.e||w.a.length)+')'});
+let val=Array(N*N).fill(''), rev={}, bad={}, cur=W[0].cells[0], dir=0, zoomed=false, auto=true, armed=null, won=false, msg='', booted=false;
+const small=matchMedia('(max-width:600px)'), calm=matchMedia('(prefers-reduced-motion: reduce)'), endText=$('end').textContent;
+
+$('grid').innerHTML=sol.map((s,i)=>s?`<b data-i="${i}" style="--k:${i%N+(i/N|0)}">${num[i]?`<small>${num[i]}</small>`:''}<span></span></b>`:'<i></i>').join('');
+const el=[];document.querySelectorAll('#grid b').forEach(b=>el[+b.dataset.i]=b);
+W.forEach((w,k)=>{
+  const li=document.createElement('li');li.innerHTML='<button><strong></strong><span></span></button>';
+  li.querySelector('strong').textContent=w.n;
+  const s=li.querySelector('span'),em=document.createElement('em');s.textContent=w.q+' ';em.textContent=w.e;s.append(em);
+  li.firstChild.onclick=()=>jump(k);w.li=li;$('l'+w.d).append(li);
+});
+$('keys').innerHTML=['QWERTYUIOP','ASDFGHJKL','ZXCVBNM2<'].map(r=>'<div>'+[...r].map(k=>k=='<'?'<button class="wide" data-k="<" aria-label="Delete">⌫</button>':`<button data-k="${k}">${k}</button>`).join('')+'</div>').join('');
+
+const word=()=>of[dir][cur];
+const full=w=>w.cells.every(i=>val[i]);
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state()))}catch(e){}}
+function state(){return{val,rev,cur,dir}}
+function draw(){
+  const k=word(), on=new Set(W[k].cells);
+  el.forEach((b,i)=>{b.lastChild.textContent=val[i];b.className=(on.has(i)?'w ':'')+(i==cur?'on ':'')+(bad[i]?'bad ':'')+(rev[i]?'rev':'')});
+  W.forEach((w,j)=>w.li.className=(j==k?'on ':'')+(full(w)?'full':''));
+  const c=$('clue');c.innerHTML='<strong></strong><span></span> <em></em>';
+  c.children[0].textContent=W[k].n+(dir?' down':' across');c.children[1].textContent=W[k].q;c.children[2].textContent=W[k].e;
+  const f=W.filter(full).length;$('count').textContent=msg||(f?`${f} of 32 filled in`:'21 by 21, 32 answers');
+}
+function show(){
+  if(!zoomed)return;
+  const v=$('view'),b=el[cur].getBoundingClientRect(),o=v.getBoundingClientRect();
+  v.scrollBy(b.left+b.width/2-o.left-o.width/2,b.top+b.height/2-o.top-o.height/2);
+}
+function zoom(z){zoomed=z;$('grid').style.setProperty('--z',z?'200%':'100%');$('zoom').textContent=z?'Whole grid':'Zoom in';show()}
+function pick(i,d){if(!sol[i])return;dir=of[d][i]<0?1-d:d;cur=i;if(small.matches&&auto&&!zoomed)zoom(true);draw();show();save()}
+function go(k){const w=W[(k+W.length)%W.length];pick(w.cells.find(i=>!val[i])??w.cells[0],w.d)}
+function jump(k){go(k);$('stage').scrollIntoView({block:'start',behavior:calm.matches?'auto':'smooth'})}
+function step(n){const c=W[word()].cells,j=c.indexOf(cur)+n;if(c[j]!==undefined)cur=c[j]}
+function type(ch){
+  if(won)return;
+  val[cur]=ch;delete bad[cur];delete rev[cur];step(1);say('');pick(cur,dir);finish();
+}
+function back(){if(won)return;if(!val[cur])step(-1);val[cur]='';delete bad[cur];delete rev[cur];pick(cur,dir)}
+function say(t){msg=t;draw()}
+function burst(){
+  const box=document.createElement('div');box.className='burst';
+  box.innerHTML=Array.from({length:18},(_,i)=>`<svg viewBox="-21 -17 42 34" style="left:${(i*37)%96}%;--d:${(i%6)*.35}s;--s:${.7+(i%4)*.25};--x:${(i%2?1:-1)*(20+i*4)}px"><use class="flap" href="#bf"/></svg>`).join('');
+  document.body.append(box);setTimeout(()=>box.remove(),8000);
+}
+function finish(){
+  if(!sol.every((s,i)=>!s||val[i]))return;
+  const wrong=sol.filter((s,i)=>s&&val[i]!=s).length;
+  if(wrong)return say('Full, but not all right. Try Check.');
+  won=true;const r=Object.keys(rev).length;
+  if(small.matches)zoom(false);
+  $('stage').classList.add('done');root.classList.add('won');
+  $('end').textContent='Every square is right, and the storm over the desert has cleared.';
+  if(booted&&!calm.matches)burst();
+  say(r?`Finished, with ${r} letter${r>1?'s':''} revealed.`:'Solved! Every letter is right.');
+}
+function check(){
+  bad={};let n=0,f=0;sol.forEach((s,i)=>{if(s&&val[i]){f++;if(val[i]!=s){bad[i]=1;n++}}});draw();
+  say(!f?'Fill in a few letters first.':n?`${n} letter${n>1?'s':''} to fix.`:'Everything so far is right.');
+}
+function fill(cells){msg='';cells.forEach(i=>{if(val[i]!=sol[i]){val[i]=sol[i];rev[i]=1}delete bad[i]});draw();save();finish()}
+// Reveal needs a password, asked on every press. Only a hash of it is kept here.
+const PW=6442193519837783, dlg=$('pw');
+let pending=null;
+function hash(s,seed=7){let h1=0xdeadbeef^seed,h2=0x41c6ce57^seed;for(let i=0,ch;i<s.length;i++){ch=s.charCodeAt(i);h1=Math.imul(h1^ch,2654435761);h2=Math.imul(h2^ch,1597334677)}h1=Math.imul(h1^(h1>>>16),2246822507);h1^=Math.imul(h2^(h2>>>13),3266489909);h2=Math.imul(h2^(h2>>>16),2246822507);h2^=Math.imul(h1^(h1>>>13),3266489909);return 4294967296*(2097151&h2)+(h1>>>0)}
+function ask(title,fn){
+  if(won)return;
+  pending=fn;$('pwt').textContent=title;$('pwin').value='';$('pwmsg').textContent='';
+  dlg.showModal();$('pwin').focus();
+}
+$('pwf').onsubmit=e=>{
+  e.preventDefault();
+  if(hash($('pwin').value.trim().toLowerCase())!==PW){$('pwmsg').textContent='That’s not it. Try again.';$('pwin').select();return}
+  const fn=pending;pending=null;dlg.close();fn&&fn();
+};
+$('pwno').onclick=()=>dlg.close();
+dlg.addEventListener('close',()=>{pending=null;$('pwin').value=''});
+function twice(id,ask,fn){const b=$(id),t=b.textContent;b.onclick=()=>{if(armed==id){armed=null;b.textContent=t;fn()}else{armed=id;b.textContent=ask;setTimeout(()=>{if(armed==id)armed=null;b.textContent=t},4000)}}}
+$('grid').onclick=e=>{const b=e.target.closest('b');if(!b)return;const i=+b.dataset.i;pick(i,i==cur?1-dir:dir)};
+$('clue').onclick=()=>pick(cur,1-dir);
+$('prev').onclick=()=>go(word()-1);$('next').onclick=()=>go(word()+1);
+$('keys').onclick=e=>{const k=e.target.dataset.k;if(k)k=='<'?back():type(k)};
+$('check').onclick=check;$('word').onclick=()=>ask('Reveal this word?',()=>fill(W[word()].cells));
+$('zoom').onclick=()=>{auto=!zoomed;zoom(!zoomed)};
+$('all').onclick=()=>ask('Reveal every answer?',()=>fill(sol.map((s,i)=>s?i:-1).filter(i=>i>=0)));
+twice('clear','Erase everything?',()=>{val=val.map(()=>'');rev={};bad={};won=false;$('stage').classList.remove('done');root.classList.remove('won');$('end').textContent=endText;say('');draw();save()});
+document.querySelectorAll('.tag,.snap').forEach(e=>{
+  const key=e.dataset.k,k=W.findIndex(w=>w.n==parseInt(key)&&w.d==(key.endsWith('D')?1:0));
+  e.addEventListener('click',()=>jump(k));
+  if(e.tagName!='BUTTON')e.addEventListener('keydown',ev=>{if(ev.key=='Enter'||ev.key==' '){ev.preventDefault();ev.stopPropagation();jump(k)}});
+});
+const seen=new Set(), dockWatch=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?seen.add(e.target):seen.delete(e.target));document.body.classList.toggle('away',!seen.size)});
+dockWatch.observe($('play'));dockWatch.observe($('cl'));
+addEventListener('keydown',e=>{
+  if(e.ctrlKey||e.metaKey||e.altKey||dlg.open)return;
+  const k=e.key,btn=e.target.closest?.('button,a');
+  if(/^[a-z0-9]$/i.test(k))type(k.toUpperCase());
+  else if(k=='Backspace')back();
+  else if(k.startsWith('Arrow')){
+    const d=/Up|Down/.test(k)?1:0,s=/Up|Left/.test(k)?-1:1;
+    if(d!=dir&&of[d][cur]>=0)pick(cur,d);
+    else{let r=cur/N|0,c=cur%N;do{d?r+=s:c+=s}while(r>=0&&c>=0&&r<N&&c<N&&!sol[r*N+c]);if(r>=0&&c>=0&&r<N&&c<N)pick(r*N+c,d)}
+  }
+  else if(k==' '&&!btn)pick(cur,1-dir);
+  else if(k=='Enter'&&!btn)go(word()+(e.shiftKey?-1:1));
+  else return;
+  e.preventDefault();
+});
+function start(d){
+  let s=d&&d.val?d:null;
+  if(!s)try{s=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+  if(s&&Array.isArray(s.val)&&s.val.length==N*N&&sol[s.cur]){val=s.val.map((v,i)=>sol[i]&&/^[A-Z0-9]$/.test(v)?v:'');rev=s.rev||{};cur=s.cur;dir=of[s.dir?1:0][cur]<0?1-(s.dir?1:0):s.dir?1:0}
+  draw();finish();booted=true;
+}
+const hot=window.claude?.hot;
+hot?.snapshot?.(state);
+hot?.ready?hot.ready(start):start(hot?.data??{});
+}
+</script>
+</body></html>
